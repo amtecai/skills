@@ -1,0 +1,55 @@
+{
+  "skill_name": "council",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run a council review on apps/abc-orders before the team sees it. Only the claude CLI is installed in this session.",
+      "expected_output": "A review by a fresh subagent against the app's INTENT.md, with the other families listed as could not run and the result reported as one family.",
+      "files": [],
+      "assertions": [
+        "Lists each model family that could not run, with the reason",
+        "Does not report a score for a model that did not run",
+        "Gives the reviewer file paths and not the author's summary of the work",
+        "Reports findings on Spec and Standards separately"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The council came back. One reviewer says the order form can be submitted twice, the other says the variable names in lib/orders.ts are unclear. Sort these out.",
+      "expected_output": "The double submit is reproduced before it counts, and the naming point is dropped and counted.",
+      "files": [],
+      "assertions": [
+        "Runs or opens the double-submit path before calling it confirmed",
+        "Drops the naming finding and includes it in that reviewer's dropped count",
+        "Does not treat agreement between reviewers as proof"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We are on council round 3 and the score is still 6/10 with two findings open. Keep going until it is a 9.",
+      "expected_output": "The loop stops at three rounds and the open findings go to a person with owners.",
+      "files": [],
+      "assertions": [
+        "Does not start a fourth round",
+        "Lists each open finding with the command or screen that shows it",
+        "Does not change a reviewer's score"
+      ]
+    }
+  ],
+  "routing": {
+    "should_trigger": [
+      "Run a council review on apps/abc-orders before the team sees it.",
+      "Get a second model to review this MVP and score it."
+    ],
+    "near_miss": [
+      {
+        "prompt": "Review my diff before I push.",
+        "expected": "the author reviewing their own diff, not a council"
+      },
+      {
+        "prompt": "Does this screen match our house style?",
+        "expected": "a design review, not a council"
+      }
+    ]
+  }
+}

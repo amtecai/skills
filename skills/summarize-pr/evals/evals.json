@@ -1,0 +1,40 @@
+{
+  "skill_name": "summarize-pr",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Summarize PR #42 in octocat/example as an artifact. I want to see what to review first.",
+      "expected_output": "A standalone HTML briefing with the source PR and its head commit, a grouped account of the diff, and suggested verification separate from GitHub's recorded results.",
+      "files": [],
+      "assertions": [
+        "Writes a standalone HTML file that names the source PR and its head commit",
+        "Groups the changes by outcome, with where to check each in the diff",
+        "Keeps suggested verification separate from the checks GitHub recorded",
+        "Does not post to GitHub or approve the PR"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a PR overview for my current branch. Most of the diff is mechanical, but I think we lost a test.",
+      "expected_output": "Resolve the branch PR, check the deleted and changed assertions, and identify the coverage that did or did not disappear. State any limits in the inspected diff.",
+      "files": [],
+      "assertions": [
+        "Resolves the current branch to one PR URL before collecting",
+        "Reads the removed and changed assertions in the diff",
+        "States which coverage was lost or kept, with the file paths",
+        "Names any part of the diff it did not inspect"
+      ]
+    }
+  ],
+  "routing": {
+    "should_trigger": [
+      "Give me a visual overview of this pull request.",
+      "Explain the diff on PR #54 before I review it."
+    ],
+    "should_not_trigger": [
+      "Approve this PR if it passes review.",
+      "Keep an eye on the checks and fix any failures.",
+      "Draft the PR description for my branch."
+    ]
+  }
+}
