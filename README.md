@@ -38,6 +38,10 @@ Leave out `-g` to install into the current project instead of your user folder.
 - **[council](./skills/council/SKILL.md)**: Reviews a build with more than one model family, keeps only the findings a rerun proves and scores it out of 10.
 - **[summarize-pr](./skills/summarize-pr/SKILL.md)**: Turns a GitHub pull request into a standalone HTML overview with a review checklist.
 
+### Shipping
+
+- **[full-send](./skills/full-send/SKILL.md)**: Takes a change to a merged pull request with nobody watching: proves it, files it, babysits CI and review, and merges at the checked commit.
+
 ### Sources
 
 - **[save-md](./skills/save-md/SKILL.md)**: Saves a named source to Markdown in full, with where it came from.
@@ -48,7 +52,7 @@ These build on the general library at [mblode/agent-skills](https://github.com/m
 
 ## License
 
-MIT. See [LICENSE.md](LICENSE.md). `council` adapts two MIT-licensed works and carries their notices in its own [LICENSE](skills/council/LICENSE).
+MIT. See [LICENSE.md](LICENSE.md). `council` adapts two MIT-licensed works and carries their notices in its own [LICENSE](skills/council/LICENSE). `full-send` adapts Theo Browne's tstack and carries its notice in its own [LICENSE](skills/full-send/LICENSE).
 
 ---
 
